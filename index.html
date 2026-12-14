@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether — Private Personal Second-Brain AI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo-orb"></div>
+        <div>
+          <h1>Aether</h1>
+          <span class="badge-local">Notes saved on device</span>
+        </div>
+      </div>
+
+      <nav class="nav-modes">
+        <button class="nav-btn active" data-mode="pulse">
+          <span class="icon">☀️</span>
+          <div>
+            <strong>Morning Pulse</strong>
+            <small>Daily briefing & priorities</small>
+          </div>
+        </button>
+        <button class="nav-btn" data-mode="capture">
+          <span class="icon">🧠</span>
+          <div>
+            <strong>Capture & Recall</strong>
+            <small>Local memory vault & search</small>
+          </div>
+        </button>
+        <button class="nav-btn" data-mode="delegate">
+          <span class="icon">✍️</span>
+          <div>
+            <strong>Draft & Delegate</strong>
+            <small>Action engine in your voice</small>
+          </div>
+        </button>
+        <button class="nav-btn" data-mode="reset">
+          <span class="icon">🌙</span>
+          <div>
+            <strong>Evening Reset</strong>
+            <small>Wind-down & task rollover</small>
+          </div>
+        </button>
+      </nav>
+
+      <div class="privacy-card">
+        <div class="status-row">
+          <span class="dot-green"></span>
+          <span>AI: <strong>Ollama Cloud</strong></span>
+        </div>
+        <p>Notes are stored unencrypted on this device. Asking Aether sends your question and recent notes to Ollama.</p>
+        <button id="togglePrivacyBtn" class="btn-outline" hidden>Routing</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <h2 id="modeTitle">Morning Pulse</h2>
+          <p id="modeSubtitle">Your 60-second daily snapshot — schedule, renewals, and top priorities.</p>
+        </div>
+        <div class="guardrail-pill" title="Active Personal Guardrails">
+          🛡️ Guardrails: No calls &lt; 10 AM · Concise tone
+        </div>
+      </header>
+
+      <!-- MODE 1: MORNING PULSE -->
+      <section id="view-pulse" class="view active">
+        <div class="grid-3">
+          <div class="card highlight">
+            <span class="eyebrow">Today's Snapshot</span>
+            <h3>3 Priority Items</h3>
+            <ul class="clean-list" id="pulseTasks">
+              <li><input type="checkbox" checked /> Review Q4 product roadmap before 11:00 AM sync</li>
+              <li><input type="checkbox" /> Claim laptop warranty receipt before Dec 18</li>
+              <li><input type="checkbox" /> Reply to Rohan regarding Pune role intro</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="eyebrow">Schedule & Guardrails</span>
+            <h3>Protected Focus Window</h3>
+            <p class="muted">Aether automatically declined a 9:15 AM calendar invite per your <em>"No calls before 10 AM"</em> rule.</p>
+            <div class="timeline-item"><strong>10:30 AM</strong> — Design Architecture Review</div>
+            <div class="timeline-item"><strong>03:00 PM</strong> — Deep Work Block (90m)</div>
+          </div>
+
+          <div class="card">
+            <span class="eyebrow">Proactive Alerts</span>
+            <h3>Detected from Local Vault</h3>
+            <div class="alert-box">
+              <strong>Subscription Renewal:</strong> Cloud Storage trial converts in 48 hours ($9.99/mo).
+            </div>
+            <div class="alert-box">
+              <strong>Promise Follow-up:</strong> You mentioned sending notes to Priya yesterday.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE 2: CAPTURE & RECALL -->
+      <section id="view-capture" class="view">
+        <div class="capture-bar card">
+          <input type="text" id="captureInput" placeholder="Jot a thought, paste a receipt snippet, or save a rule..." />
+          <select id="captureTag">
+            <option value="Note">Note</option>
+            <option value="Receipt">Receipt</option>
+            <option value="Follow-up">Follow-up</option>
+            <option value="Guardrail">Guardrail</option>
+          </select>
+          <button id="saveCaptureBtn" class="btn-primary">Save to Vault</button>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" id="vaultSearch" placeholder="Semantic vault search (try: 'laptop', 'Rohan', 'guardrail')..." />
+        </div>
+
+        <div id="vaultList" class="vault-grid"></div>
+      </section>
+
+      <!-- MODE 3: DRAFT & DELEGATE -->
+      <section id="view-delegate" class="view">
+        <div class="card">
+          <span class="eyebrow">Cross-App Action Engine</span>
+          <h3>Run a Multi-Step Local Command</h3>
+          <div class="preset-chips">
+            <button class="chip" data-prompt="Pull the laptop warranty receipt from last month and draft a concise support email.">
+              🧾 Laptop warranty support email
+            </button>
+            <button class="chip" data-prompt="Summarize today's completed tasks and draft a quick status update for my team.">
+              📋 Daily status update
+            </button>
+            <button class="chip" data-prompt="Draft a warm check-in message to Rohan congratulating him on his new role in Pune.">
+              💬 Follow-up with Rohan
+            </button>
+          </div>
+          <textarea id="delegatePrompt" rows="3" placeholder="Tell Aether what to retrieve and draft in your voice..."></textarea>
+          <div class="row-end">
+            <button id="runDelegateBtn" class="btn-primary">Ask Aether</button>
+          </div>
+          <div id="delegateOutput" class="output-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- MODE 4: EVENING RESET -->
+      <section id="view-reset" class="view">
+        <div class="grid-2">
+          <div class="card">
+            <span class="eyebrow">9:30 PM Wind-Down</span>
+            <h3>Close Out Today</h3>
+            <p class="muted">Review unfinished items and roll only realistic priorities into tomorrow's Morning Pulse.</p>
+            <div id="resetChecklist" class="reset-list"></div>
+          </div>
+          <div class="card">
+            <span class="eyebrow">Mental Clutter Log</span>
+            <h3>Brain Dump for Tomorrow</h3>
+            <textarea id="brainDump" rows="5" placeholder="Anything still on your mind tonight? Drop it here so you can disconnect..."></textarea>
+            <div class="row-end">
+              <button id="commitResetBtn" class="btn-primary">Archive & Prepare Tomorrow</button>
+            </div>
+            <p id="resetConfirm" class="confirm-msg"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="debug.js"></script>
+  <script src="app.js"></script>
+  <script src="ai.js"></script>
+</body>
+</html>
